@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c1d"><meta name="description" content="Miranagi — хаб манги и аниме для Android. Интеллектуальная книжная раскладка вебтунов, живая физика перелистывания и своя библиотека.">
+<meta property="og:title" content="Miranagi — мир манги и аниме"><meta property="og:description" content="Личная библиотека, интеллектуальная книжная раскладка и анимация перелистывания страниц.">
+<title>Miranagi — мир манги и аниме</title><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap header"><a class="brand" href="#" aria-label="Miranagi, главная"><img src="logo.svg" alt="" width="42" height="42">Miranagi</a><nav aria-label="Навигация"><a href="#reader">Читалка</a><a href="#anime">Аниме</a><a href="#interface">Интерфейс</a></nav><a class="nav-cta" href="#download">Android <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v13m-5-5 5 5 5-5M4 19h16"/></svg></a></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span> Хаб манги и аниме для Android</p>
+      <h1 id="hero-title">Истории<br>в <em>движении.</em></h1>
+      <p class="hero-intro">Miranagi объединяет личную библиотеку манги и аниме, интеллектуальный книжный режим и страницы, которые оживают под пальцами.</p>
+      <div class="hero-actions"><a class="primary" href="#reader">Попробовать читалку</a><a class="text-link" href="#download">Версия для Android</a></div>
+      <p class="small hero-status">Манга доступна · каталог аниме в разработке</p>
+    </div>
+    <figure class="hero-device">
+      <div class="device-frame"><img class="hero-reader" src="reader-book.webp" alt="Реальный книжный режим Miranagi" width="1536" height="1160"><img class="hero-turn" src="reader-curl.webp" alt="" width="1536" height="1160"></div>
+      <figcaption><span>Интеллектуальная раскладка · Miranagi</span><span class="real">Экран приложения</span></figcaption>
+    </figure>
+  </div>
+</section>
+<div class="marquee" aria-label="Возможности"><div class="wrap"><span>Манга</span><i></i><span>Манхва</span><i></i><span>Вебтуны</span><i></i><span>Аниме</span><i></i><span>Android 10+</span></div></div>
+<section id="reader" class="section wrap">
+  <div class="eyebrow reveal">Интеллектуальная нарезка</div>
+  <div class="two-col section-head reveal"><h2>Из длинной ленты<br>в <em>настоящую книгу.</em></h2><p>Движок анализирует свободные промежутки между кадрами, делит длинные изображения и собирает их в книжные страницы. Сюжет сохраняет последовательность, а экран используется по максимуму.</p></div>
+  <div class="demo-block reveal">
+    <div class="demo-toolbar"><div><strong>Как это работает</strong><span>Одна история, два формата</span></div><div class="segmented" role="group" aria-label="Режим демонстрации"><button id="mode-strip" data-mode="strip" aria-pressed="false" type="button">Лента</button><button id="mode-book" data-mode="book" aria-pressed="true" type="button">Разворот</button></div></div>
+    <div id="layout-stage" class="layout-stage" data-mode="book" aria-label="Интерактивная иллюстрация адаптации кадров манги">
+      <div class="paper paper-strip"></div><div class="paper paper-left"></div><div class="paper paper-right"></div>
+      <div class="panel" style="--row:0;--index:0;--column:0;--bg:0%"></div><div class="panel" style="--row:1;--index:1;--column:0;--bg:20%"></div><div class="panel" style="--row:2;--index:2;--column:0;--bg:40%"></div><div class="panel" style="--row:0;--index:3;--column:1;--bg:60%"></div><div class="panel" style="--row:1;--index:4;--column:1;--bg:80%"></div><div class="panel" style="--row:2;--index:5;--column:1;--bg:100%"></div>
+      <div class="layout-caption" id="layout-caption" aria-live="polite">Кадры собраны в последовательный книжный разворот</div>
+    </div>
+    <div class="demo-foot"><span>Интерактивная иллюстрация принципа работы</span><button class="inline-btn" id="make-book" type="button">Показать ленту</button></div>
+  </div>
+  <div class="real-proof reveal">
+    <div class="proof-copy"><p class="eyebrow">На реальном устройстве</p><h3>Вместо бесконечного скролла.</h3><p>В режиме оригинала длинная глава остаётся лентой. В книжном режиме Miranagi подбирает размещение фрагментов на двух страницах.</p></div>
+    <div class="proof-images"><figure class="raw"><img src="reader-original.webp" alt="Реальный исходный длинный кадр в Miranagi" loading="lazy"><figcaption>Оригинал</figcaption></figure><figure><img src="reader-book.webp" alt="Этот же вебтун в режиме книжного разворота Miranagi" loading="lazy"><figcaption>Книжная раскладка</figcaption></figure></div>
+  </div>
+</section>
+<section class="physics section">
+  <div class="wrap two-col physics-grid">
+    <div class="physics-copy reveal"><p class="eyebrow">Физика страницы</p><h2>Не слайд.<br><em>Лист бумаги.</em></h2><p>Страница сгибается за пальцем, сохраняя корешок книги. Лицевая и обратная стороны, изгиб и глубина создают ощущение живого перелистывания.</p><div class="real-shot"><img src="reader-curl.webp" alt="Фактический кадр анимации перелистывания в приложении" loading="lazy"><span>Кадр из приложения</span></div></div>
+    <div class="physics-demo reveal">
+      <div class="physics-toolbar"><span>Интерактивный разворот</span><span id="flip-state" aria-live="polite">Лист 1</span></div>
+      <canvas id="book-canvas" width="960" height="540" aria-label="Демонстрация гибкого перелистывания страницы, перемещайте ползунок или перетаскивайте лист"></canvas>
+      <div class="flip-control"><button id="flip-btn" type="button" class="primary">Перелистнуть</button><label for="flip-range" class="sr-only">Положение страницы</label><input id="flip-range" type="range" min="0" max="100" value="0" step="1"><button class="inline-btn" id="flip-reset" type="button">Сброс</button></div>
+      <p class="small">Потяни лист или двигай ползунок. Это веб-демонстрация эффекта, не настоящий движок приложения.</p>
+    </div>
+  </div>
+</section>
+<section id="anime" class="anime section">
+  <div class="anime-back" aria-hidden="true"></div>
+  <div class="wrap anime-inner reveal"><p class="eyebrow">Аниме</p><h2>От страницы<br><em>к экрану.</em></h2><p>В Miranagi есть отдельная библиотека аниме и воспроизведение личных видео. Разрабатываем обновляемые каталоги, выбор озвучки и качества через подключённые видеосервисы.</p><div class="anime-status"><span>Доступно</span><strong>Локальные видео</strong><span>В разработке</span><strong>Каталог и онлайн-просмотр</strong></div></div>
+</section>
+<section id="interface" class="section wrap">
+  <p class="eyebrow reveal">Интерфейс</p><div class="two-col section-head reveal"><h2>Всё, что любишь.<br><em>В своей библиотеке.</em></h2><p>Истории по категориям, непрочитанные главы, поиск по источникам, история и загрузки. Семь вариантов оформления для комфортного чтения днём и ночью.</p></div>
+  <div class="gallery reveal"><div class="gallery-tabs" role="tablist" aria-label="Экраны приложения">
+    <button role="tab" id="tab-library" aria-selected="true" aria-controls="gallery-panel" data-image="library" data-caption="Личная библиотека, категории и прогресс.">Библиотека</button>
+    <button role="tab" id="tab-catalog" aria-selected="false" aria-controls="gallery-panel" data-image="catalog" data-caption="Каталог подключённого источника." tabindex="-1">Каталог</button>
+    <button role="tab" id="tab-sources" aria-selected="false" aria-controls="gallery-panel" data-image="sources" data-caption="Выбор доступных источников." tabindex="-1">Источники</button>
+    <button role="tab" id="tab-themes" aria-selected="false" aria-controls="gallery-panel" data-image="themes" data-caption="Семь цветовых тем с предпросмотром." tabindex="-1">Темы</button>
+    <button role="tab" id="tab-reader" aria-selected="false" aria-controls="gallery-panel" data-image="reader-book" data-caption="Книжный разворот." tabindex="-1">Читалка</button>
+  </div><figure id="gallery-panel" role="tabpanel" aria-labelledby="tab-library"><button class="gallery-frame" type="button" aria-label="Увеличить скриншот"><span class="gallery-screen"><img src="library.webp" id="gallery-img" alt="Экран библиотеки Miranagi" loading="lazy"></span><span class="zoom" aria-hidden="true">⤢</span></button><figcaption id="gallery-caption" aria-live="polite">Личная библиотека, категории и прогресс.</figcaption></figure><div class="theme-row"><span>Семь тем</span><div class="swatches" aria-label="Цветовые темы"><i style="--s:#95dabc" title="Классическая"></i><i style="--s:#030505" title="AMOLED"></i><i style="--s:#e4eeeb" title="Светлая"></i><i style="--s:#7ccfc9" title="Графит и бирюза"></i><i style="--s:#eda3b7" title="Бордо и чёрный"></i><i style="--s:#c8b3ee" title="Фиолетовая"></i><i style="--s:#8dbce3" title="Спокойный океан"></i></div></div></div>
+  <div class="features reveal"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="12" width="17" height="28" rx="3"/><rect x="25" y="8" width="19" height="32" rx="3"/><path d="M34.5 9v30M10 35h5"/></svg><h3>От телефона до Fold</h3><p>Адаптивные режимы чтения для узкого и широкого экрана.</p></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 25h34v15H7zM24 7v24m-8-8 8 8 8-8M12 35h3"/></svg><h3>Без сети</h3><p>Загружай доступные главы, открывай личные CBZ и ZIP.</p></div><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 10h30v30H9zM15 5h18M15 21h18m-18 7h12M15 35h7"/></svg><h3>Помнит прогресс</h3><p>Закладки, история, статусы и резервная копия метаданных.</p></div></div>
+</section>
+<section id="download" class="download section">
+  <div class="wrap download-grid reveal"><div><img src="logo.svg" width="76" height="76" alt=""><p class="eyebrow">Miranagi для Android</p><h2>Начни<br><em>с первой главы.</em></h2><p>Android 10+ · версия 0.5.2</p></div><div class="download-card"><p class="eyebrow">Официальный APK</p><h3>Публичная загрузка готовится</h3><p>Подписанный установочный файл появится на этой странице после открытия распространения.</p><details><summary>Что доступно в приложении</summary><ul><li>Книжный режим с интеллектуальной раскладкой длинных изображений.</li><li>Физика перелистывания, лента и оригинальное чтение.</li><li>Персональная библиотека, офлайн-чтение и семь цветовых тем.</li><li>Локальные видео; онлайн-каталог аниме в разработке.</li></ul></details></div></div>
+</section>
+</main>
+<footer class="wrap footer"><div><a class="brand" href="#"><img src="logo.svg" width="32" height="32" alt="">Miranagi</a><p>Манга и аниме. Android.</p></div><p>Приложение не хранит каталог видеоматериалов. Доступность зависит от подключённых источников и их условий.</p><a class="text-link" href="#main">Наверх</a></footer>
+<dialog id="lightbox" aria-label="Скриншот приложения"><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form><img id="lightbox-img" src="library.webp" alt="Увеличенный скриншот"><p id="lightbox-caption"></p></dialog>
+</body></html>
