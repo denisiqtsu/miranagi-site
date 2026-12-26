@@ -12,18 +12,6 @@ if ('IntersectionObserver' in window && !reduced) {
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
-const layout = document.querySelector('#layout-stage');
-const layoutButtons = Array.from(document.querySelectorAll('[data-mode].segmented button, .segmented [data-mode]'));
-const toggleLayout = document.querySelector('#make-book');
-function selectLayout(mode) {
-  layout.dataset.mode = mode;
-  layoutButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-  document.querySelector('#layout-caption').textContent = mode === 'book' ? 'Кадры собраны в последовательный книжный разворот' : 'Все кадры расположены в исходной вертикальной ленте';
-  toggleLayout.textContent = mode === 'book' ? 'Показать ленту' : 'Собрать разворот';
-}
-layoutButtons.forEach(button => button.addEventListener('click', () => selectLayout(button.dataset.mode)));
-toggleLayout.addEventListener('click', () => selectLayout(layout.dataset.mode === 'book' ? 'strip' : 'book'));
-
 const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 const image = document.querySelector('#gallery-img');
 const caption = document.querySelector('#gallery-caption');
@@ -34,7 +22,7 @@ const lightboxCaption = document.querySelector('#lightbox-caption');
 function selectTab(tab, focus = false) {
   tabs.forEach(t => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
   image.src = '' + tab.dataset.image + '.webp';
-  image.alt = 'Реальный экран Miranagi: ' + tab.textContent;
+  image.alt = 'Иллюстрация интерфейса Miranagi: ' + tab.textContent;
   document.querySelector('.gallery-frame').classList.toggle('reader', tab.dataset.image.startsWith('reader'));
   caption.textContent = tab.dataset.caption;
   panel.setAttribute('aria-labelledby', tab.id);
@@ -199,3 +187,80 @@ function endDrag(event){
 }
 canvas.addEventListener('pointerup',endDrag);
 canvas.addEventListener('pointercancel',endDrag);
+
+/* Hero: continuous, time-based, two-sided paper mesh; no two-frame crossfade. */
+(function setupHero(){
+  const target=document.querySelector('#hero-book'), fallback=document.querySelector('.hero-reader');
+  if(!target||!fallback||reduced)return;
+  const g=target.getContext('2d',{alpha:false});
+  if(!g)return;
+  const N=84, width=1536, height=1160, cx=768, gap=14, pw=716, ph=1070, top=75;
+  let frames=[], active=false, ready=false, start=0, frameHandle=0, pageIndex=0, lastPhase=-1, lastPage=-1;
+  const scale=target.width/width;
+  function load(src){return new Promise((resolve,reject)=>{const a=new Image();a.onload=()=>resolve(a);a.onerror=reject;a.src=src;});}
+  function crop(im,x){const c=document.createElement('canvas');c.width=pw;c.height=ph;c.getContext('2d').drawImage(im,x,top,pw,ph,0,0,pw,ph);return c;}
+  function draw(idx,t){
+    const current=frames[idx], next=frames[(idx+1)%frames.length];
+    g.setTransform(scale,0,0,scale,0,0);
+    if(t<=0.00001){g.drawImage(current.image,0,0);return;}
+    if(t>=0.99999){g.drawImage(next.image,0,0);return;}
+    g.drawImage(current.image,0,0);
+    g.drawImage(next.right,cx+gap,top);
+    const wave=Math.sin(Math.PI*t),origin=cx+gap*Math.cos(Math.PI*t);
+    const pts=[{x:0,z:0}], du=pw/N;
+    let x=0,z=0;
+    for(let i=0;i<N;i++){
+      const u=(i+.5)/N;
+      const theta=Math.PI*t+1.6*wave*(u-.48)+.22*wave*Math.sin(Math.PI*u);
+      x+=Math.cos(theta)*du;z+=Math.sin(theta)*du;
+      pts.push({x,z,theta});
+    }
+    const project=(point,y)=>{
+      const perspective=2200/(2200-point.z*.26);
+      return{x:origin+point.x*perspective,y:top+ph/2+(y-ph/2)*perspective-point.z*.03};
+    };
+    g.save();
+    const shadow=g.createLinearGradient(origin-120,0,origin+210,0);
+    shadow.addColorStop(0,'rgba(0,0,0,0)');shadow.addColorStop(.5,'rgba(0,0,0,'+(.35*wave)+')');shadow.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=shadow;g.fillRect(origin-120,top,330,ph);g.restore();
+    const strips=[];
+    for(let i=0;i<N;i++){
+      const a=pts[i],b=pts[i+1];
+      strips.push({i,z:(a.z+b.z)/2,front:b.x>=a.x,theta:b.theta,quad:[project(a,0),project(b,0),project(b,ph),project(a,ph)]});
+    }
+    strips.sort((a,b)=>a.z-b.z);
+    for(const s of strips){
+      const texture=s.front?current.right:next.left;
+      const a=pw*s.i/N,b=pw*(s.i+1)/N;
+      const sourceX=s.front?a:pw-b;
+      const [p,q,r,w]=s.quad;
+      const left=Math.min(p.x,q.x), band=Math.abs(q.x-p.x);
+      const y=(p.y+q.y)/2, h=(r.y+w.y)/2-y;
+      if(band<.14||h<=0)continue;
+      // A subpixel-overlapped affine image strip eliminates triangle seams.
+      g.drawImage(texture,sourceX,0,b-a,ph,left-.3,y,band+.6,h);
+      g.fillStyle='rgba(12,21,20,'+(.10*Math.sin(s.theta)**2)+')';
+      g.fillRect(left-.3,y,band+.6,h);
+
+    }
+  }
+  const cycle=5100, hold=2450, turn=1750;
+  function tick(now){
+    if(!active||!ready)return;
+    if(!start)start=now;
+    let elapsed=now-start;
+    if(elapsed>=cycle){pageIndex=(pageIndex+1)%frames.length;start=now;elapsed=0;}
+    const raw=Math.max(0,Math.min(1,(elapsed-hold)/turn));
+    const t=raw*raw*(3-2*raw);
+    if(t!==lastPhase||pageIndex!==lastPage){draw(pageIndex,t);lastPhase=t;lastPage=pageIndex;}
+    frameHandle=requestAnimationFrame(tick);
+  }
+  function toggle(value){if(value===active)return;active=value;if(active){start=0;frameHandle=requestAnimationFrame(tick);}else cancelAnimationFrame(frameHandle);}
+  Promise.all(['reader-book.webp','reader-book-2.webp','reader-book-3.webp'].map(load)).then(images=>{
+    frames=images.map(image=>({image,left:crop(image,38),right:crop(image,782)}));
+    ready=true;draw(0,0);target.hidden=false;fallback.hidden=true;
+    if('IntersectionObserver'in window){new IntersectionObserver(es=>toggle(es[0].isIntersecting&&!document.hidden),{threshold:.12}).observe(target);}
+    else toggle(true);
+    document.addEventListener('visibilitychange',()=>toggle(!document.hidden&&target.getBoundingClientRect().bottom>0&&target.getBoundingClientRect().top<innerHeight));
+  }).catch(()=>{target.hidden=true;fallback.hidden=false;});
+})();

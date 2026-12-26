@@ -1,5 +1,2 @@
 # Miranagi
-
-Official website for Miranagi for Android. The Android application source is not part of this repository.
-
-The site includes illustrative interactive demos and real screenshots of the app. Jost and Cormorant Garamond are distributed under their included SIL Open Font License texts.
+Official information website for the Android project. All illustrated interface mockups and fictional covers are created for this website using original project artwork. Fonts are redistributed under the accompanying SIL OFL licenses. The Android app source is not part of this repository.
