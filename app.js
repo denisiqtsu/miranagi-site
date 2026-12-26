@@ -57,7 +57,7 @@ const reset = document.querySelector('#flip-reset');
 const state = document.querySelector('#flip-state');
 const story = new Image();
 story.src = 'story.webp';
-const W = 960, H = 540, PW = 342, PH = 345, CX = 480, CY = 270, STRIPS = 48;
+const W = 960, H = 540, PW = 342, PH = 345, CX = 480, CY = 270, STRIPS = 72;
 let progress = 0, animation = 0, drag = null, pages = null;
 const makeTexture = (list, number) => {
   const page = document.createElement('canvas');
@@ -134,14 +134,14 @@ function render() {
   slices.sort((a,b)=>a.z-b.z);
   for(const s of slices){
     const t=s.front?pages[1]:pages[2], tw=t.width, th=t.height;
-    const a=tw*s.i/STRIPS, b=tw*(s.i+1)/STRIPS;
-    const x0=s.front?a:tw-a,x1=s.front?b:tw-b;
+    const a=tw*s.i/STRIPS, b=tw*(s.i+1)/STRIPS, from=s.front?a:tw-b;
     const [p,q,r,v]=s.quad;
-    triangle(t,[{x:x0,y:0},{x:x1,y:0},{x:x1,y:th}],[p,q,r]);
-    triangle(t,[{x:x0,y:0},{x:x1,y:th},{x:x0,y:th}],[p,r,v]);
-    ctx.save();ctx.fillStyle='rgba(28,32,28,'+(0.04+0.12*Math.abs(Math.sin(s.theta)))+')';
-    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.lineTo(r.x,r.y);ctx.lineTo(v.x,v.y);ctx.closePath();ctx.fill();
-    ctx.restore();
+    const left=Math.min(p.x,q.x),band=Math.abs(q.x-p.x),y=(p.y+q.y)/2,height=(r.y+v.y)/2-y;
+    if(band<.12||height<=0)continue;
+    ctx.drawImage(t,from,0,b-a,th,left-.3,y,band+.6,height);
+    ctx.fillStyle='rgba(28,32,28,'+(0.07*Math.sin(s.theta)**2)+')';
+    ctx.fillRect(left-.3,y,band+.6,height);
+
   }
 }
 function setProgress(value) {
