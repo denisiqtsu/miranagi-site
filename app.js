@@ -21,7 +21,7 @@ const lightboxImg = document.querySelector('#lightbox-img');
 const lightboxCaption = document.querySelector('#lightbox-caption');
 function selectTab(tab, focus = false) {
   tabs.forEach(t => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
-  image.src = '' + tab.dataset.image + '.webp';
+  image.src = '' + tab.dataset.image + '.webp?v=7';
   image.alt = 'Иллюстрация интерфейса Miranagi: ' + tab.textContent;
   document.querySelector('.gallery-frame').classList.toggle('reader', tab.dataset.image.startsWith('reader'));
   caption.textContent = tab.dataset.caption;
