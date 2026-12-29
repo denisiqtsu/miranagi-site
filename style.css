@@ -96,3 +96,24 @@ h3{letter-spacing:-.012em;line-height:1.3}
 
 /* Release 0.7.5 */
 .release-changes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 20px}.release-changes article{display:flex;gap:18px;padding:24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.change-no{font-size:13px;font-weight:700;color:var(--mint);letter-spacing:.08em;padding-top:5px}.release-changes h3{margin:0 0 8px;font-size:23px;line-height:1.2}.release-changes p{margin:0;font-size:16px;line-height:1.55;color:var(--muted)}.apk-sha{overflow-wrap:anywhere;word-break:break-all;font-size:12px}.brand img{object-fit:contain}.download-grid>div:first-child>img{object-fit:contain}@media(max-width:700px){.release-changes{grid-template-columns:1fr;gap:10px}.release-changes article{padding:18px}.release-changes h3{font-size:20px}}
+
+/* Anime showcase, full-resolution screen instead of a full-bleed background */
+.anime{display:block;min-height:0;background:var(--bg);isolation:auto;overflow:visible;border-block:1px solid var(--line)}
+.anime-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(36px,5vw,84px);align-items:center}
+.anime-copy{min-width:0}
+.anime-copy h2{font-size:clamp(54px,5.6vw,88px);line-height:.99;margin:14px 0 25px}
+.anime-intro{color:var(--muted);font-size:19px;line-height:1.65;margin:0 0 24px;max-width:520px}
+.anime-stat{display:flex;align-items:center;gap:16px;padding:16px 0 20px;border-block:1px solid var(--line);margin-bottom:23px}
+.anime-stat>strong{font-size:clamp(35px,3.4vw,52px);font-weight:600;line-height:1.05;white-space:nowrap;color:var(--mint)}
+.anime-stat>strong span{font-size:.65em;color:var(--teal)}
+.anime-stat>span{font-size:16px;color:var(--muted);max-width:180px;line-height:1.45}
+.anime-status{grid-template-columns:minmax(92px,max-content) 1fr;gap:12px 18px;font-size:16px;max-width:none;color:var(--text,#e6efeb)}
+.anime-status span{letter-spacing:.07em;font-size:12px}
+.anime-note{font-size:13px;line-height:1.6;color:var(--muted);max-width:520px;margin:26px 0 0}
+.anime-visual{margin:0;min-width:0;width:100%;max-width:790px;justify-self:end}
+.anime-device{position:relative;background:#0b1418;padding:9px;border:1px solid #587675;border-radius:15px;box-shadow:0 20px 50px #0005;overflow:hidden}
+.anime-device img{display:block;width:100%;height:auto;max-width:100%;border-radius:8px;object-fit:contain}
+.anime-visual figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--muted);font-size:13px;margin-top:14px;flex-wrap:wrap}
+.anime-visual figcaption span:last-child{opacity:.8}
+@media(max-width:900px){.anime-grid{grid-template-columns:1fr;gap:30px}.anime-visual{justify-self:start;max-width:790px}.anime-copy h2{font-size:clamp(52px,9vw,76px)}.anime-intro{font-size:17px}.anime-note{max-width:100%}}
+@media(max-width:520px){.anime-grid{gap:24px}.anime-copy h2{font-size:50px}.anime-stat>strong{font-size:36px}.anime-status{font-size:14px;gap:10px 12px}.anime-device{padding:5px;border-radius:10px}.anime-visual figcaption{font-size:12px}}
