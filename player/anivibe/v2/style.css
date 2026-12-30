@@ -1,0 +1,6 @@
+:root{color-scheme:dark;background:#000;color:#ddd;font:14px system-ui,sans-serif}
+*{box-sizing:border-box}html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+main{position:relative;display:grid;place-items:center}#screen{position:absolute;inset:0;display:grid;place-items:center}
+iframe{width:100%;height:100%;border:0;display:block;background:#000}
+#status{position:relative;text-align:center;max-width:90%;padding:12px;pointer-events:none;background:#151515;border-radius:12px}
+#status[hidden]{display:none}
